@@ -1,0 +1,75 @@
+QRA combination (per horizon, expanding OOS calibration) ...
+TES MPC backtests ...
+
+=== Forecast accuracy, test Nov-2023..Apr-2024 ===
+                                             MAE    RMSE  sMAPE_%   rMAE  pinball_avg  PI80_coverage_%  MAE_ex_storm  MAE_h1  MAE_h24
+model                                                                                                                                
+Persistence                                1.782  16.030   13.744  0.990        0.800           89.549         0.647   0.616    1.799
+Seasonal naive (24h)                       1.801  16.108   13.009  1.000        0.811           79.865         0.596   1.801    1.799
+Weekly naive (168h)                        2.255  17.779   18.038  1.252        0.993           80.093         1.559   2.255    2.253
+7-day same-hour mean                       1.788  13.113   15.322  0.993        0.787           80.671         0.866   1.789    1.786
+LEAR (LASSO-AR)                            1.238  11.898   12.075  0.688        0.508           75.080         0.562   0.697    1.285
+Original quantile LSTM                     1.715  15.345   13.740  0.953        0.741           69.936         0.617   1.591    1.693
+LightGBM quantile                          1.240  12.179   11.784  0.689        0.507           53.254         0.548   1.050    1.283
+QRA ensemble (no conformal)                1.205  11.921   11.099  0.669        0.484           66.742         0.506   0.649    1.293
+Proposed: QRA ensemble + online conformal  1.205  11.921   11.099  0.669        0.482           80.297         0.506   0.649    1.293
+
+=== DM test p-values (H1: proposed more accurate) ===
+                        p_MAE_all  p_MAE_ex_storm
+Persistence                0.0687          0.0000
+Seasonal naive (24h)       0.0930          0.0002
+Weekly naive (168h)        0.0517          0.0606
+7-day same-hour mean       0.0547          0.0472
+LEAR (LASSO-AR)            0.1021          0.0000
+Original quantile LSTM     0.0787          0.0000
+LightGBM quantile          0.0071          0.0002
+
+=== Monthly MAE ===
+                                           2023-11  2023-12  2024-01  2024-02  2024-03  2024-04
+Persistence                                  0.998    0.556    7.368    0.516    0.579    0.487
+Seasonal naive (24h)                         0.876    0.542    7.791    0.449    0.522    0.418
+Weekly naive (168h)                          1.096    0.979    9.475    0.584    0.679    0.455
+7-day same-hour mean                         0.872    0.768    7.487    0.473    0.507    0.418
+LEAR (LASSO-AR)                              0.734    0.510    4.666    0.452    0.548    0.401
+Original quantile LSTM                       0.881    0.549    7.139    0.487    0.578    0.469
+LightGBM quantile                            0.708    0.595    4.655    0.413    0.545    0.400
+QRA ensemble (no conformal)                  0.679    0.475    4.708    0.392    0.487    0.369
+Proposed: QRA ensemble + online conformal    0.679    0.475    4.708    0.392    0.487    0.369
+
+=== Conformal sensitivity === {0.0: {'coverage': 66.7424416820135, 'pinball': 0.4840127709011636}, 0.01: {'coverage': 80.53829036218539, 'pinball': 0.47986259941572706}, 0.02: {'coverage': 80.29657765500306, 'pinball': 0.4824966180067241}, 0.05: {'coverage': 80.1057013505218, 'pinball': 0.4999588632401753}}
+
+=== TES ===
+validation_Aug-Oct2023
+    No TES {'cost_usd': 24525.75, 'saving_%': 0.0, 'oracle_capture_%': 0.0}
+    Rule-based TOU schedule {'cost_usd': 21006.34, 'saving_%': 14.35, 'oracle_capture_%': 56.11}
+    MPC + Persistence {'cost_usd': 24525.75, 'saving_%': 0.0, 'oracle_capture_%': 0.0}
+    MPC + Seasonal naive (24h) {'cost_usd': 18806.5, 'saving_%': 23.32, 'oracle_capture_%': 91.18}
+    MPC + Weekly naive (168h) {'cost_usd': 18968.75, 'saving_%': 22.66, 'oracle_capture_%': 88.59}
+    MPC + 7-day same-hour mean {'cost_usd': 18527.03, 'saving_%': 24.46, 'oracle_capture_%': 95.63}
+    MPC + LEAR (LASSO-AR) {'cost_usd': 18619.6, 'saving_%': 24.08, 'oracle_capture_%': 94.16}
+    MPC + Original quantile LSTM {'cost_usd': 18754.38, 'saving_%': 23.53, 'oracle_capture_%': 92.01}
+    MPC + LightGBM quantile {'cost_usd': 18477.12, 'saving_%': 24.66, 'oracle_capture_%': 96.43}
+    MPC + Perfect foresight (oracle) {'cost_usd': 18253.22, 'saving_%': 25.58, 'oracle_capture_%': 100.0}
+test_Nov2023-Apr2024
+    No TES {'cost_usd': 37407.89, 'saving_%': 0.0, 'oracle_capture_%': 0.0}
+    Rule-based TOU schedule {'cost_usd': 34651.64, 'saving_%': 7.37, 'oracle_capture_%': 45.05}
+    MPC + Persistence {'cost_usd': 37407.89, 'saving_%': 0.0, 'oracle_capture_%': 0.0}
+    MPC + Seasonal naive (24h) {'cost_usd': 36527.67, 'saving_%': 2.35, 'oracle_capture_%': 14.39}
+    MPC + Weekly naive (168h) {'cost_usd': 34523.49, 'saving_%': 7.71, 'oracle_capture_%': 47.15}
+    MPC + 7-day same-hour mean {'cost_usd': 34414.42, 'saving_%': 8.0, 'oracle_capture_%': 48.93}
+    MPC + LEAR (LASSO-AR) {'cost_usd': 35593.26, 'saving_%': 4.85, 'oracle_capture_%': 29.66}
+    MPC + Original quantile LSTM {'cost_usd': 33318.06, 'saving_%': 10.93, 'oracle_capture_%': 66.85}
+    MPC + LightGBM quantile {'cost_usd': 33300.52, 'saving_%': 10.98, 'oracle_capture_%': 67.14}
+    MPC + Proposed: QRA ensemble + online conformal {'cost_usd': 35824.33, 'saving_%': 4.23, 'oracle_capture_%': 25.88}
+    MPC + Perfect foresight (oracle) {'cost_usd': 31289.9, 'saving_%': 16.35, 'oracle_capture_%': 100.0}
+test_ex_storm
+    Persistence {'saving_%': np.float64(0.0), 'oracle_capture_%': np.float64(0.0)}
+    Seasonal naive (24h) {'saving_%': np.float64(0.51), 'oracle_capture_%': np.float64(9.5)}
+    Weekly naive (168h) {'saving_%': np.float64(-0.14), 'oracle_capture_%': np.float64(-2.57)}
+    7-day same-hour mean {'saving_%': np.float64(1.08), 'oracle_capture_%': np.float64(20.04)}
+    LEAR (LASSO-AR) {'saving_%': np.float64(2.31), 'oracle_capture_%': np.float64(42.8)}
+    Original quantile LSTM {'saving_%': np.float64(1.14), 'oracle_capture_%': np.float64(21.13)}
+    LightGBM quantile {'saving_%': np.float64(1.62), 'oracle_capture_%': np.float64(30.06)}
+    Proposed: QRA ensemble + online conformal {'saving_%': np.float64(2.87), 'oracle_capture_%': np.float64(53.3)}
+    Perfect foresight (oracle) {'saving_%': np.float64(5.39), 'oracle_capture_%': np.float64(100.0)}
+    Rule-based TOU schedule {'saving_%': np.float64(-2.73), 'oracle_capture_%': np.float64(-50.59)}

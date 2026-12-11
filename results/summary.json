@@ -1,0 +1,30 @@
+{
+  "n_test_origins": 4344,
+  "n_test_forecasts": 104256,
+  "test_period": "2023-11-01 .. 2024-04-30",
+  "conformal_sensitivity": {
+    "0.0": {
+      "coverage": 66.7424416820135,
+      "pinball": 0.4840127709011636
+    },
+    "0.01": {
+      "coverage": 80.53829036218539,
+      "pinball": 0.47986259941572706
+    },
+    "0.02": {
+      "coverage": 80.29657765500306,
+      "pinball": 0.4824966180067241
+    },
+    "0.05": {
+      "coverage": 80.1057013505218,
+      "pinball": 0.4999588632401753
+    }
+  },
+  "qra_components": [
+    "Persistence",
+    "Seasonal naive (24h)",
+    "7-day same-hour mean",
+    "LEAR (LASSO-AR)",
+    "LightGBM quantile"
+  ]
+}

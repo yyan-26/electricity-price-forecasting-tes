@@ -1,0 +1,8 @@
+,p_MAE_all,p_MAE_ex_storm
+Persistence,0.06871,0.0
+Seasonal naive (24h),0.093,0.00017
+Weekly naive (168h),0.05168,0.06064
+7-day same-hour mean,0.05473,0.0472
+LEAR (LASSO-AR),0.10209,3e-05
+Original quantile LSTM,0.07868,0.0
+LightGBM quantile,0.00706,0.00022

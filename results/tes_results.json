@@ -1,0 +1,153 @@
+{
+  "validation_Aug-Oct2023": {
+    "No TES": {
+      "cost_usd": 24525.74559810748,
+      "saving_%": 0.0,
+      "oracle_capture_%": 0.0
+    },
+    "Rule-based TOU schedule": {
+      "cost_usd": 21006.33720699961,
+      "saving_%": 14.34985279868288,
+      "oracle_capture_%": 56.10830523178907
+    },
+    "MPC + Persistence": {
+      "cost_usd": 24525.74559810748,
+      "saving_%": 0.0,
+      "oracle_capture_%": 0.0
+    },
+    "MPC + Seasonal naive (24h)": {
+      "cost_usd": 18806.503157261697,
+      "saving_%": 23.31934178297563,
+      "oracle_capture_%": 91.1792451755117
+    },
+    "MPC + Weekly naive (168h)": {
+      "cost_usd": 18968.745963577996,
+      "saving_%": 22.65782139955937,
+      "oracle_capture_%": 88.59268292219181
+    },
+    "MPC + 7-day same-hour mean": {
+      "cost_usd": 18527.026126416888,
+      "saving_%": 24.45886689843787,
+      "oracle_capture_%": 95.63481861550639
+    },
+    "MPC + LEAR (LASSO-AR)": {
+      "cost_usd": 18619.600555527828,
+      "saving_%": 24.08140873415648,
+      "oracle_capture_%": 94.15894717690355
+    },
+    "MPC + Original quantile LSTM": {
+      "cost_usd": 18754.380747662522,
+      "saving_%": 23.53186298601378,
+      "oracle_capture_%": 92.01020871887195
+    },
+    "MPC + LightGBM quantile": {
+      "cost_usd": 18477.123722104927,
+      "saving_%": 24.662336367336763,
+      "oracle_capture_%": 96.43038963818455
+    },
+    "MPC + Perfect foresight (oracle)": {
+      "cost_usd": 18253.218961330916,
+      "saving_%": 25.57527399803325,
+      "oracle_capture_%": 100.0
+    }
+  },
+  "test_Nov2023-Apr2024": {
+    "No TES": {
+      "cost_usd": 37407.88973122505,
+      "saving_%": 0.0,
+      "oracle_capture_%": 0.0
+    },
+    "Rule-based TOU schedule": {
+      "cost_usd": 34651.63955279924,
+      "saving_%": 7.368098543460763,
+      "oracle_capture_%": 45.05153575298481
+    },
+    "MPC + Persistence": {
+      "cost_usd": 37407.88973122505,
+      "saving_%": 0.0,
+      "oracle_capture_%": 0.0
+    },
+    "MPC + Seasonal naive (24h)": {
+      "cost_usd": 36527.67051240217,
+      "saving_%": 2.3530309385192103,
+      "oracle_capture_%": 14.387383234533434
+    },
+    "MPC + Weekly naive (168h)": {
+      "cost_usd": 34523.489351502554,
+      "saving_%": 7.710673872401921,
+      "oracle_capture_%": 47.14617992594861
+    },
+    "MPC + 7-day same-hour mean": {
+      "cost_usd": 34414.42370027784,
+      "saving_%": 8.002231754999272,
+      "oracle_capture_%": 48.92888278943794
+    },
+    "MPC + LEAR (LASSO-AR)": {
+      "cost_usd": 35593.26010848708,
+      "saving_%": 4.850927533672826,
+      "oracle_capture_%": 29.66053370884365
+    },
+    "MPC + Original quantile LSTM": {
+      "cost_usd": 33318.064015256525,
+      "saving_%": 10.93305648983099,
+      "oracle_capture_%": 66.84913107984498
+    },
+    "MPC + LightGBM quantile": {
+      "cost_usd": 33300.523089688104,
+      "saving_%": 10.979947468430565,
+      "oracle_capture_%": 67.13584149589202
+    },
+    "MPC + Proposed: QRA ensemble + online conformal": {
+      "cost_usd": 35824.330125276894,
+      "saving_%": 4.233223572155491,
+      "oracle_capture_%": 25.883641754574583
+    },
+    "MPC + Perfect foresight (oracle)": {
+      "cost_usd": 31289.89589958704,
+      "saving_%": 16.354822139382012,
+      "oracle_capture_%": 100.0
+    }
+  },
+  "test_ex_storm": {
+    "Persistence": {
+      "saving_%": 0.0,
+      "oracle_capture_%": 0.0
+    },
+    "Seasonal naive (24h)": {
+      "saving_%": 0.5121120705040245,
+      "oracle_capture_%": 9.50219025093318
+    },
+    "Weekly naive (168h)": {
+      "saving_%": -0.13827733965646832,
+      "oracle_capture_%": -2.5657227479826483
+    },
+    "7-day same-hour mean": {
+      "saving_%": 1.0797811704496527,
+      "oracle_capture_%": 20.035235843766895
+    },
+    "LEAR (LASSO-AR)": {
+      "saving_%": 2.306565337860586,
+      "oracle_capture_%": 42.79809816821535
+    },
+    "Original quantile LSTM": {
+      "saving_%": 1.1386086295050264,
+      "oracle_capture_%": 21.12677369284157
+    },
+    "LightGBM quantile": {
+      "saving_%": 1.619962783970583,
+      "oracle_capture_%": 30.05825376771486
+    },
+    "Proposed: QRA ensemble + online conformal": {
+      "saving_%": 2.872755223425139,
+      "oracle_capture_%": 53.30369708037024
+    },
+    "Perfect foresight (oracle)": {
+      "saving_%": 5.389410830347577,
+      "oracle_capture_%": 100.0
+    },
+    "Rule-based TOU schedule": {
+      "saving_%": -2.7267299387995263,
+      "oracle_capture_%": -50.594211958112545
+    }
+  }
+}

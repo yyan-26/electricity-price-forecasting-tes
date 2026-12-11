@@ -1,0 +1,18 @@
+# Price data is not public: never commit it
+data/*
+!data/README.md
+*.xlsx
+*.xls
+
+# Caches that contain the raw price series
+results/*.pkl
+
+# Figure that plots actual prices (generated locally by make_figures.py)
+results/figures/forecast_example.png
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+results_dummy/
